@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Third-party data excluded from the supplement
+data/raw/
+
+# Local experiment scratch outputs
+experiments/*.pt
+experiments/*.pkl
+results/llm/smoke/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local-only authoring material
+local/
+AGENT.md
