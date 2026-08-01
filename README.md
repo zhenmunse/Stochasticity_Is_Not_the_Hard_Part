@@ -60,7 +60,11 @@ their configuration and manifest artifacts. Text line endings are fixed by
 | Official condition outputs | `results/*_greedy/`, `results/*_lao/`, `results/random_frontier/`, `results/linear_syllabus_order/` | Standardized sequences and condition diagnostics |
 | Solver analyses | `results/solver_comparison/`, `results/delta_analysis/`, `results/topology_diagnostics/`, `results/synthetic_scaling/`, `results/frustration_analysis/` | Exact-solver, topology, scaling, and trap-family experiments |
 | LLM formal run | `results/llm/` | 800 terminal statuses, 799 provider responses, 792 valid sequences, and audit artifacts |
-| Paper tables | `results/final/` | Fourteen-condition aggregate, validity, per-target, statistical, and oracle tables |
+| Main paper Table 1 | `results/final/main_table.csv` | Fourteen-condition cost, regret, validity, and pipeline-yield summary |
+| Supplementary per-target results | `results/final/per_target.csv` | Target-level mean costs and normalized regrets underlying the aggregate table |
+| Supplementary paired analysis | `results/final/statistical_tests.csv` | Prespecified Full-versus-Zero paired tests, intervals, and effect sizes |
+| Supplementary oracle validation | `results/final/oracle_metrics.csv` | Frozen-oracle validation and provenance metrics |
+| Supplementary validity table | `results/final/validity_table.csv` | Planned runs, provider responses, valid runs, and failure-aware rates |
 | Provenance root | `results/final/final_freeze_manifest.json` | Recursive hashes for code, data, checkpoints, LLM artifacts, sequences, and tables |
 | Regression suite | `tests/` | Protocol, determinism, solver, aggregation, LLM, and hash-chain checks |
 | Junyi diagnostic | `junyi_diag/` | Rebuild scripts and compact derived topology artifacts |
@@ -120,6 +124,12 @@ python experiments/aggregate_results.py
 python experiments/finalize_all_results.py
 ```
 
+Despite its historical filename, `experiments/13_run_bkt_greedy.py` is the
+formal **BKT-derived Set Oracle + Greedy** runner. It loads
+`BKTSetOracle` from the approved frozen surrogate checkpoint and emits records
+with method `bkt_set_greedy`; it is not the excluded history-dependent BKT
+condition.
+
 The formal LLM runner is provider-agnostic and supports selecting a model,
 condition, target, repetition, and worker count:
 
@@ -143,6 +153,8 @@ shared manifest.
 The large Junyi Academy Math Practicing Log is not redistributed. Download the
 PSLC 2015 release, file `junyi.rar`, from the
 [USTC public mirror](https://base.ustc.edu.cn/data/JunyiAcademy_Math_Practicing_Log/).
+The expected archive is 1,295,551,222 bytes (1.207 GiB), with SHA-256
+`7335386710db473a475ac47f6049ab8f1031bb703e6937f2d5529b46293ff35e`.
 Extract it under `data/raw/junyi/`, then run:
 
 ```bash
