@@ -1,11 +1,16 @@
 # Stochasticity Is Not the Hard Part
 
-Anonymous code and data supplement for AAAI-27 submission #10722.
+Code and data for the AAAI-27 paper
+
+> **Stochasticity Is Not the Hard Part: Reduction and Complexity in Instructional Sequencing over Prerequisite DAGs**
+> Zonglin Han, Yichen Chen\*, Jiawen Jiang\*, Tongan Shi\*, and Kristian A. Stevens (\*equal contribution)
+> *Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)*, 2027.
+> Extended version with proofs and full experimental details: [arXiv:2608.05455](https://arxiv.org/abs/2608.05455)
 
 ## Overview
 
 This package contains the complete implementation and frozen artifacts used in
-the submission. The experimental stack has four layers:
+the paper. The experimental stack has four layers:
 
 1. preprocessing and prerequisite-DAG construction;
 2. frozen learner oracles and curriculum-sequencing planners;
@@ -68,6 +73,7 @@ their configuration and manifest artifacts. Text line endings are fixed by
 | Provenance root | `results/final/final_freeze_manifest.json` | Recursive hashes for code, data, checkpoints, LLM artifacts, sequences, and tables |
 | Regression suite | `tests/` | Protocol, determinism, solver, aggregation, LLM, and hash-chain checks |
 | Junyi diagnostic | `junyi_diag/` | Rebuild scripts and compact derived topology artifacts |
+| Camera-ready reanalysis | `experiments/camera_ready_reanalysis/`, `results/camera_ready_reanalysis/` | Tightest-certificate slack, A* expansions by certificate, and frozen-oracle structure on the ten ECS32A closures |
 
 ## Verify the frozen results
 
@@ -81,7 +87,7 @@ python -m unittest discover -s tests -p "test_*.py"
 ```
 
 The freeze manifest records the original generation-source commit as an
-upstream provenance identifier. This anonymous redistribution intentionally
+upstream provenance identifier. This public redistribution intentionally
 does not include the upstream Git history. The regression suite therefore
 verifies the frozen numerical-core files directly; if the upstream commit
 object happens to be available, it additionally checks the original ancestry
@@ -167,7 +173,7 @@ The compact derived Junyi tables and report are included for verification.
 
 ## Excluded content
 
-The submission package intentionally excludes:
+This repository intentionally excludes:
 
 - the 3.7+ GiB third-party Junyi raw archive and extracted CSV;
 - notebooks, caches, virtual environments, and local scratch files;
@@ -175,6 +181,35 @@ The submission package intentionally excludes:
   (the two machine-consumed KT protocol/reproduction documents are retained);
 - smoke tests, pilot LLM calls, and pre-freeze exploratory LLM artifacts;
 - obsolete result directories superseded by the official conditions.
+
+## Camera-ready reanalysis
+
+Section 6 of the published paper reports three results that were computed after
+submission from the same frozen oracle, closures, and solvers: the slack of the
+sum heuristic under the tightest certificate, the A* expansion counts under each
+certificate, and the explicit form of the planning-time oracle. They are
+reproduced by:
+
+```bash
+python experiments/camera_ready_reanalysis/tight_certificate_ecs32a.py
+python experiments/camera_ready_reanalysis/astar_expansions_ecs32a.py
+python experiments/camera_ready_reanalysis/oracle_structure_ecs32a.py
+```
+
+Outputs are committed under `results/camera_ready_reanalysis/`. These files are
+outside the final freeze manifest, which covers the submitted artifacts only.
+See `experiments/camera_ready_reanalysis/README.md`.
+
+## Citation
+
+```bibtex
+@inproceedings{han2027stochasticity,
+  author    = {Han, Zonglin and Chen, Yichen and Jiang, Jiawen and Shi, Tongan and Stevens, Kristian A.},
+  title     = {Stochasticity Is Not the Hard Part: Reduction and Complexity in Instructional Sequencing over Prerequisite {DAGs}},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
 
 ## License
 

@@ -1,0 +1,96 @@
+{
+ "kappa": 0.0010197969386354089,
+ "c_u_min": 0.7410088181495667,
+ "c_u_max": 1.1158782243728638,
+ "logit_shift_per_concept_min": 0.0007556785130873322,
+ "logit_shift_per_concept_max": 0.0011379692004993558,
+ "logit_shift_all_other_concepts_max": 0.05295844376087189,
+ "pairwise_form_max_abs_error_500_random_queries": 1.1425762003192119e-07,
+ "closures_residual_cyclic": 8,
+ "closure_concepts": 27,
+ "closure_concepts_with_single_feasible_state_in_every_closure": 14,
+ "concept_occurrences": 117,
+ "concept_occurrences_with_single_feasible_state": 65,
+ "closures": [
+  {
+   "target": 6,
+   "m": 6,
+   "width": 1,
+   "soft_edges": 15,
+   "residual_acyclic": true,
+   "single_feasible_state": 6
+  },
+  {
+   "target": 7,
+   "m": 9,
+   "width": 3,
+   "soft_edges": 43,
+   "residual_acyclic": false,
+   "single_feasible_state": 4
+  },
+  {
+   "target": 12,
+   "m": 12,
+   "width": 3,
+   "soft_edges": 73,
+   "residual_acyclic": false,
+   "single_feasible_state": 7
+  },
+  {
+   "target": 18,
+   "m": 16,
+   "width": 3,
+   "soft_edges": 128,
+   "residual_acyclic": false,
+   "single_feasible_state": 9
+  },
+  {
+   "target": 29,
+   "m": 4,
+   "width": 1,
+   "soft_edges": 6,
+   "residual_acyclic": true,
+   "single_feasible_state": 4
+  },
+  {
+   "target": 36,
+   "m": 17,
+   "width": 3,
+   "soft_edges": 144,
+   "residual_acyclic": false,
+   "single_feasible_state": 10
+  },
+  {
+   "target": 39,
+   "m": 16,
+   "width": 4,
+   "soft_edges": 137,
+   "residual_acyclic": false,
+   "single_feasible_state": 5
+  },
+  {
+   "target": 42,
+   "m": 15,
+   "width": 3,
+   "soft_edges": 119,
+   "residual_acyclic": false,
+   "single_feasible_state": 5
+  },
+  {
+   "target": 46,
+   "m": 7,
+   "width": 2,
+   "soft_edges": 22,
+   "residual_acyclic": false,
+   "single_feasible_state": 5
+  },
+  {
+   "target": 52,
+   "m": 15,
+   "width": 3,
+   "soft_edges": 112,
+   "residual_acyclic": false,
+   "single_feasible_state": 10
+  }
+ ]
+}
